@@ -512,7 +512,7 @@ A 2D RRAM eszközökön kívül a ferroelektromos memóriák és a PCM-ek terül
 	\label{fig:in2se3}
 \end{figure}
 A ferroelektromos memóriákban is nagy alkalmazhatósággal rendelkeznek bizonyos 2D anyagok. Az elektródok közé leválasztott nanoméretű ferroelektromos réteg lehetővé tette az apró FTJ-k kutatását. Az FTJ teljesítménye rendkívül érzékeny az elektromos határfeltételekre, ezek az elektródok megválasztásával és interfésztervezéssel optimizálhatók. Például Lu et al. bemutattak egy BaTiO$_3$/grafén interfész FRAM-ot, amelyben a grafén elektródnak köszönhetően jobb interfésztulajdonságokat, jobb TER hatást érhettek el\cite{lu2014}. Emellett az FTJ réteg 2D megvalósítása is lehetséges, pl. a ferroelektromos In$_2$Se$_3$\cite{xue2019}, vagy a CuInP$_2$S$_6$ (CIPS) felhasználásával\cite{wu2020}.
-\begin{figure}[h]
+\begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.65]{2dmemcategories}
 	\caption{2D memrisztorok és anyagaik kategorizálása működés szerint\cite{sangwan2020}}
@@ -547,9 +547,6 @@ a &= \frac{R_{\text{ini}} - R_{\text{off}}}{R_{\text{off}}-R_{\text{ini}}} \end{
 %itt van a teljes másik tex!!!!
 
 
-\subsection{Verilog-A modellezés alapjai}
-\cite{reramva}
-%\subsection{Verilog-A demó}
 \section{3D XPoint}
 A 3D XPoint egy crossbar PCM-alapú struktúra, amit az Intel és a Micron Technology dolgozott ki kb. 2008 és 2017 között. Ezen technológiát felhasználó alkatrészek/eszközök 2022. júliusig voltak kaphatók a piacon, Optane (Intel) néven.  PCM (phase-change memory) lévén egy kalkogenid anyag fázisállapotainak kapcsolásával alakítható kis egy HRS és egy LRS állapot. Itt a kalkogenid anyag bizonyos félfémekből, illetve tellúriumból (Te) áll. A teljes félfémes ötvözet ebben az esetben a leggyakoribb, 2:2:5 sztöchiometriai arányú Ge2Sb2Te5, röviden GST. A phase-change memory alapja, hogy különböző nagyságú és idejű áramimpulzusokkal az anyagot egy kristályos, és egy rendezetlen amorf állapot között kapcsoljuk. Az amorf állapot inkább szigetelő (pl. üveg), a kristályos állapot inkább vezető. Amorf állapotban egy $V_th$ határfeszültség alatt szinte egyáltalán nem vezet. Ezt túllépve az anyag rezisztív tulajdonságú lesz, disszipálni kezd. Ha kb. 350 \C-ot elér, még nem olvad meg, viszont a részecskék növekedett kinetikus energiája miatt elkezd kristályosodni (ha a SET áramot kb 100ns ideig fenntartjuk). A kristályos állapot energiamentes állapotban is megmarad (ettől lesz a PCM nem-felejtő memória). Ebben az állapotban az anyag kis ellenállású (LRS állapot), ezt egy rövid, alacsony impulzussal olvashatjuk. Az amorf állapotba kapcsolás magasabb  teljesítményen történik (kb. 610 C-ra melegszik a kalkogenid), az anyag megolvad, de az impulzus kis időtartama miatt nincs elég ideje kristályosodni. Ezáltal amorf állapotban szilárdul meg. Ilyenkor az ellenállás sokkal nagyobb ($V_th$ alatt), így ezt is egy rövid impulzussal olvashatjuk. A LRS és a HRS állapot $V_{th}$ alatt egyértelműen megkülönböztethető. \\
 \begin{figure}[h]
@@ -838,11 +835,12 @@ A gyári memrisztorok belső sztochasztikus jellege (variabilitása) miatt a nag
 Használhatók például dinamikus módosítható terhelésként bizonyos rendszerekben, például programozható erősítőkben\cite{prodromakis2010} minimális veszteségekkel, programozható threshold komparátorokban, vagy speciális oszcillátorokban.
 
 \section{Konklúzió, összefoglalás}
-A memrisztorok ill. memrisztív rendszerek nagyon sok előnnyel rendelkeznek, és kutatásuk hajnalán hatalmas reményeik voltak a technológia számos területén. Az Intel Optane például megmutatta, hogy az iparban szélesebb körben is teret nyerhetnek. Ennek ellenére sok helyen túlnyomó problémákkal rendelkeznek, többek között:
+A memrisztorok ill. memrisztív rendszerek nagyon sok előnnyel rendelkeznek, és kutatásuk hajnalán hatalmas reményeik voltak a technológia számos területén. Az Intel Optane megmutatta, hogy az iparban szélesebb körben is teret nyerhetnek. A modern AI-alapú rendszerek fejlődésének köszönhetően egyre nagyobb igény van a gyors, energiahatékony számításra. A memrisztorok a nem-Neumann modell realizációján keresztül erre jól használhatók. A memóriánbelüli számítás technológiájával nagyságrendekkel gyorsíthatók a számító rendszerek, emelett kis alkatrészsűrűség és alacsony fogyasztás érhető el. Továbbá, a memrisztoros rendszerek jól bővíthetők, és sok esetben a modern CMOS technológiával jól integrálhatók. Mindezek ellenére sok helyen túlnyomó problémákkal rendelkeznek, többek között:
 \begin{anumerate}
 	\elem Drága gyártás, megfelelő kereslet hiánya
-	\elem Magas belső zaj, pontatlanság
+	\elem Magas belső zaj, pontatlanság, $I$-$V$ nemlinearitás
 	\elem Környezeti érzékenység
+	\elem Szivárgó áramok, "read disturb"
 \end{anumerate}
 
 
