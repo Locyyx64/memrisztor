@@ -517,35 +517,10 @@ A ferroelektromos memóriákban is nagy alkalmazhatósággal rendelkeznek bizony
 	\includegraphics[scale=0.65]{2dmemcategories}
 	\caption{2D memrisztorok és anyagaik kategorizálása működés szerint\cite{sangwan2020}}
 \end{figure}
-\section{ReRAM modellezése}
-\subsection{MATLAB modellezés}
-\ref{appendix:matlab}
-
-
-\subsection{SPICE modellezés}
-\subsubsection{Példa egy SPICE modellre}
-Számítógépes SPICE-alapú modellezés a nemlineáris ionsodródási modell alapján.
-\begin{align}
-	R(x) &= R_{\text{on}}x + R_{\text{off}}(1-x) \\
-	\frac{dx}{dt} &= kW(x)I
-\end{align}
-Ahol a W függvény egy kiválasztott ablakfüggvénynek felel meg (pl. Joglekar-ablakfüggvény). Így pl. $p=1$ mellett fennáll az alábbi összefüggés: 
-\begin{equation}
-	\frac{1}{4}\ln\frac{x}{1-x} = k(q(t) +q_0)
-\end{equation} 
-Tehát a memrisztancia kifejezése a töltés alapján:
-\begin{align}
-R(q(t)) &= R_{\text{off}} + \frac{R_{\text{on}}-R_{\text{off}}}{ae^{-4kq(t)} + 1} \label{nemlinr} \\[3mm]
-a &= \frac{R_{\text{ini}} - R_{\text{off}}}{R_{\text{off}}-R_{\text{ini}}} \end{align}
-\begin{figure}[H]
-	\centering
-	\includegraphics[scale=0.75]{spice}
-	\caption{Lehetséges SPICE megvalósítások\cite{biolek2013}}
-\end{figure}
 
 \input {memristor_simulation}
-%itt van a teljes másik tex!!!!
 
+\input{memristor_vo2}
 
 \section{3D XPoint}
 A 3D XPoint egy crossbar PCM-alapú struktúra, amit az Intel és a Micron Technology dolgozott ki kb. 2008 és 2017 között. Ezen technológiát felhasználó alkatrészek/eszközök 2022. júliusig voltak kaphatók a piacon, Optane (Intel) néven.  PCM (phase-change memory) lévén egy kalkogenid anyag fázisállapotainak kapcsolásával alakítható kis egy HRS és egy LRS állapot. Itt a kalkogenid anyag bizonyos félfémekből, illetve tellúriumból (Te) áll. A teljes félfémes ötvözet ebben az esetben a leggyakoribb, 2:2:5 sztöchiometriai arányú Ge2Sb2Te5, röviden GST. A phase-change memory alapja, hogy különböző nagyságú és idejű áramimpulzusokkal az anyagot egy kristályos, és egy rendezetlen amorf állapot között kapcsoljuk. Az amorf állapot inkább szigetelő (pl. üveg), a kristályos állapot inkább vezető. Amorf állapotban egy $V_th$ határfeszültség alatt szinte egyáltalán nem vezet. Ezt túllépve az anyag rezisztív tulajdonságú lesz, disszipálni kezd. Ha kb. 350 \C-ot elér, még nem olvad meg, viszont a részecskék növekedett kinetikus energiája miatt elkezd kristályosodni (ha a SET áramot kb 100ns ideig fenntartjuk). A kristályos állapot energiamentes állapotban is megmarad (ettől lesz a PCM nem-felejtő memória). Ebben az állapotban az anyag kis ellenállású (LRS állapot), ezt egy rövid, alacsony impulzussal olvashatjuk. Az amorf állapotba kapcsolás magasabb  teljesítményen történik (kb. 610 C-ra melegszik a kalkogenid), az anyag megolvad, de az impulzus kis időtartama miatt nincs elég ideje kristályosodni. Ezáltal amorf állapotban szilárdul meg. Ilyenkor az ellenállás sokkal nagyobb ($V_th$ alatt), így ezt is egy rövid impulzussal olvashatjuk. A LRS és a HRS állapot $V_{th}$ alatt egyértelműen megkülönböztethető. \\
@@ -852,11 +827,18 @@ A memrisztorok ill. memrisztív rendszerek nagyon sok előnnyel rendelkeznek, é
 	\section{MATLAB felhasznált kód}
 	\label{appendix:matlab}
 	\lstinputlisting[caption=MATLAB kód, language=MATLAB]{memristor_final.m}
-	\section{LTSpice felhasznált kód}
-	\label{appendix:kod}
-	\lstinputlisting[caption=Hálózati modell]{memristor_sine.asc}
-	\lstinputlisting[caption=Memrisztor szimbólum definíció]{memristor.asy}
-	%\lstinputlisting[caption=LTSpice subcircuit fájl]{memristor.sub}
+	\section{LTSpice modellek}
+	%\lstinputlisting[caption=Hálózati modell]{memristor_sine.asc}
+	%\lstinputlisting[caption=Memrisztor szimbólum definíció]{memristor.asy}
+	\lstinputlisting[caption=LTSpice subcircuit definíció ablakfüggvény nélkül]{memristor_nowindow.sub}
+	\label{appendix:ltspice_nowindow}
+	\lstinputlisting[caption=Átdolgozott subcircuit ablakfüggvénnyel]{memristor.sub}
+	\label{appendix:ltspice_window}
+	\lstinputlisting[caption=Volatilis VO$_2$ subcircuit definíció]{VO2.sub}
+	\label{appendix:ltspice_vo2}
+	\lstinputlisting[caption=LTSpice Netlist a négyoszcillátoros ONH-hoz]{vo2_3colouring.cir}
+	\label{appendix:ltspice_4onn}
+
 \end{appendices}
 
 

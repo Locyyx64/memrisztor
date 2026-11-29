@@ -1,9 +1,32 @@
-%ez az én fájlom Szabi chill
+%Szimulációs fejezet
+\section{ReRAM modellezése}
+\subsection{MATLAB modellezés} \ref{appendix:matlab}
 
+
+\subsection{SPICE modellezés}
+\subsubsection{Példa egy SPICE modellre}
+Számítógépes SPICE-alapú modellezés a nemlineáris ionsodródási modell alapján.
+\begin{align}
+	R(x) &= R_{\text{on}}x + R_{\text{off}}(1-x) \\
+	\frac{dx}{dt} &= kW(x)I
+\end{align}
+Ahol a W függvény egy kiválasztott ablakfüggvénynek felel meg (pl. Joglekar-ablakfüggvény). Így pl. $p=1$ mellett fennáll az alábbi összefüggés: 
+\begin{equation}
+	\frac{1}{4}\ln\frac{x}{1-x} = k(q(t) +q_0)
+\end{equation} 
+Tehát a memrisztancia kifejezése a töltés alapján:
+\begin{align}
+	R(q(t)) &= R_{\text{off}} + \frac{R_{\text{on}}-R_{\text{off}}}{ae^{-4kq(t)} + 1} \label{nemlinr} \\[3mm]
+	a &= \frac{R_{\text{ini}} - R_{\text{off}}}{R_{\text{off}}-R_{\text{ini}}} \label{vara} \end{align}
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.75]{spice}
+	\caption{Lehetséges SPICE megvalósítások\cite{biolek2013}}
+\end{figure}
 
 \subsubsection{Általunk megvalósított modell}
 
-A memrisztor szimulációjához használt .sub (subcircuit) fájl definiálja a saját komponensként implementált memrisztort. A saját modell "plus" és "minus" kapcsai között vannak definiálva a modellparaméterek, majd az ezekkel leírt differenciálegyenletek [melyikek?!]
+A memrisztor szimulációjához használt .sub (subcircuit) fájl \ref{appendix:ltspice_window} definiálja a saját komponensként implementált memrisztort. A saját modell "plus" és "minus" kapcsai között vannak definiálva a modellparaméterek, majd az ezekkel leírt egyenletek \eqref{nemlinr} \eqref{vara}.
 A modellparaméterek:
 \begin{itemize}
 	\setlength\itemsep{0.35em}
@@ -20,7 +43,7 @@ A modellparaméterek:
 	\caption{Általunk megvalósított ideális memrisztor modell és kapcsolás (schematic)\ref{appendix:kod}}
 \end{figure}
 \textit{MATLAB és LTSpice modellek egyeztetése}: MATLAB programkóddal is implementálhatjuk ugyanazon modellt. A függelékben csatolt kódban ugyanazon paraméterek lettek beállítva. 
-A memrisztor kezdeti memrisztanciája [] alapján, $x =0.2$ estén $12.82 \kOhm$. 
+A memrisztor kezdeti memrisztanciája \cite{biolek2013} alapján, $x =0.2$ estén $12.82 \kOhm$. 
 A kapcsokra pedig egy feszültségforrás lett kötve. 
 Physical integrator struktúra:
 -	$1\F$ kondenzátor feszültsége a kondenzátor áramának integrálja osztva $1\F$ kapacitással; azaz numerikusan voltban annyi, mint amennyi Coulomb töltés van a kondenzátoron.
@@ -28,7 +51,7 @@ Physical integrator struktúra:
 A memrisztor áramát különböző gerjesztésekre a következő megfigyeléseket tehetjük:
 \begin{Anumerate}
 	\elem Egyenfeszültségű gerjesztés esetén a memrisztor természetesen Ohmos ellenállásként viselkedik.
-	\elem Szinuszos gerjesztésre megfigyelhető a periódikus válaszjel. Ha idő szerinti ábrázolás helyett a feszültség függvényében ábrázoljuk az áramot, a karakterisztikus hiszterézisgörbét kapjuk. A görbe azonban többféleképpen manipulálható. Töltéshordozók mobilitása, feszültségmaplitudó, frekvencia!
+	\elem Szinuszos gerjesztésre megfigyelhető a periódikus válaszjel. Ha idő szerinti ábrázolás helyett a feszültség függvényében ábrázoljuk az áramot, a karakterisztikus hiszterézisgörbét kapjuk. A görbe azonban többféleképpen manipulálható. Töltéshordozók mobilitása, feszültségamplitudó, frekvencia!
 	\elem Háromszögjel esetén a szinuszos gerjesztéshez képest a hiszterézis sokkal élesebben vált, ugyanis ekkor a gerjesztő feszültség deriváltja szakaszonként állandó.
 \end{Anumerate}
 
@@ -38,31 +61,31 @@ Szép hiszterézis görbét kapunk $0.7 \V$ amplitúdójú, $0.5 \Hz$ frekvenci�
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{memr_07V_05hz}
-	\caption{Feszültség-áram időfüggvény 0.7 V amplitudó és 0.5 Hz frekvenciánál)\ref{appendix:kod}}
+	\caption{Feszültség-áram időfüggvény 0.7 V amplitudó és 0.5 Hz frekvenciánál)}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{memr_07V_05hz_hysteresis}
-	\caption{Feszültség-áram hiszterézis 0.7 V amplitudó és 0.5 Hz frekvenciánál)\ref{appendix:kod}}
+	\caption{Feszültség-áram hiszterézis 0.7 V amplitudó és 0.5 Hz frekvenciánál)}
 \end{figure}
 Ha az amplitúdót nagymértékben növeljük, az adalékolt régió töltéshordozói a nagy elektromos tér miatt gyorsan mozognak. Ekkor hamarabb éri el az eszköz a telítődést, azaz a teljes hossz mentén alacsony ellenállást jelentő állapotot. Ez a hiszterézisben egy éles, függőleges váltásban jelenik meg. Kis amplitudó ($0.3 V$) esetén pedig a gyenge tér alig változtat a memrisztancián, így a görbe alig tér el a lineáristól.
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{memr_1V5_05hz_hyst}
-	\caption{Feszültség-áram hiszterézis 1.5 V amplitudó és 0.5 Hz frekvenciánál)\ref{appendix:kod}}
+	\caption{Feszültség-áram hiszterézis 1.5 V amplitudó és 0.5 Hz frekvenciánál)}
 \end{figure}
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{memr_03V_05hz_hysteresis}
-	\caption{Feszültség-áram hiszterézis 0.3 V amplitudó és 0.5 Hz frekvenciánál)\ref{appendix:kod}}
+	\caption{Feszültség-áram hiszterézis 0.3 V amplitudó és 0.5 Hz frekvenciánál)}
 \end{figure}
 A frekvencia növelésével kevesebb idő jut a rendszer változására, az ionok mozgása így időben korlátozott; szintén a lineárishoz közeli karakterisztika az eredmény. Alacsony frekvencia esetén pedig van idő elérni a telítődési állapotot.
 Az ionok mozgékonysága hasonlóan befolyásolja a hiszterézist. Mozgékony ionok gyorsabb telítődést eredményeznek.
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{memr_07V_1hz_hysteresis}
-	\caption{Feszültség-áram hiszterézis 0.7 V amplitudó és 1 Hz frekvenciánál)\ref{appendix:kod}}
+	\caption{Feszültség-áram hiszterézis 0.7 V amplitudó és 1 Hz frekvenciánál)}
 \end{figure}
 Látható tehát, hogy mind a gerjesztés befolyásolásával (az amplitudó és frekvencia modulációjával), mind az eszköz adalékolásával illetve anyagával (mozgékonyabb ionok alkalmazásával) számíthatóan változtathatjuk a memrisztor viselkedését.\smallskip
 
@@ -70,5 +93,5 @@ Látható tehát, hogy mind a gerjesztés befolyásolásával (az amplitudó és
 
 Mivel ideális eszközt modellezünk matematikai függvények, eljárások alkalmazásával, bizonyos peremfeltételek esetén korlátokba ütközünk, nem reális vagy eltorzult értékeket kapva. Ami fontos, hogy ismerjük a módszerek korlátait, és hogy a számunkra fontos értéktartományokban (példaul a gerjesztés vagy az eszköz paraméterei) a helyes viselkedést adja vissza a modell.\smallskip
 
-Az integrator wind-up jelensége: Az LTSpice modellben, ha nem alkalmazunk ablakfüggvényt (lsd. Joglekar), amint az ionok átérnek a teljes eszközön (D távolság), a fizikai integrátor tovább számolja a töltésmennyiséget a mérő kondenzátoron. Amint megfordul a gerjesztés polaritása, ez a felgyülemlett töltés elkezd kisülni. Túl alacsony frekvencia esetén ez a felgyülemlett irreális nagyságú lesz. Ez az egyszerű Spice modellben olyan, mintha az ionok meghaladnák a memrisztor kiterjedését, így amikor a gerjesztő feszültség polaritása megfordul, nem az eszköz végétől kellene visszaszorulni az ionoknak (ezáltal a nagy ellenállású régió területe rögtön növekedni kezdene), hanem egy nagyobb távolságról, így valótlan értékeket kapunk a váltás után.
-Ha a telítődés jelenségét jól akarjuk modellezni, például ablakfüggvényt érdemes használni. Ennek lényege, hogy a telítődés tartományához közelítve egyre kisebb változást ér el a gerjesztés, és az alacsony régió kiterjedése nem haladja meg az eszköz hosszát (a rendszerváltozó – x-szel jelölve a fenti differenciálegyenletekben – deriváltja fokozatosan a nullához tart). Ehhez egy összetettebb .sub fájlt kell alkalmazni, ami ezt figyelembe veszi.
+Az integrator wind-up jelensége: Az LTSpice modellben, ha nem alkalmazunk ablakfüggvényt (lsd. Joglekar) \ref{appendix:ltspice_nowindow}, amint az ionok átérnek a teljes eszközön (D távolság), a fizikai integrátor tovább számolja a töltésmennyiséget a mérő kondenzátoron. Amint megfordul a gerjesztés polaritása, ez a felgyülemlett töltés elkezd kisülni. Túl alacsony frekvencia esetén ez a felgyülemlett irreális nagyságú lesz. Ez az egyszerű Spice modellben olyan, mintha az ionok meghaladnák a memrisztor kiterjedését, így amikor a gerjesztő feszültség polaritása megfordul, nem az eszköz végétől kellene visszaszorulni az ionoknak (ezáltal a nagy ellenállású régió területe rögtön növekedni kezdene), hanem egy nagyobb távolságról, így valótlan értékeket kapunk a váltás után.
+Ha a telítődés jelenségét jól akarjuk modellezni, például ablakfüggvényt érdemes használni \ref{appendix:ltspice_window}. Ennek lényege, hogy a telítődés tartományához közelítve egyre kisebb változást ér el a gerjesztés, és az alacsony régió kiterjedése nem haladja meg az eszköz hosszát (a rendszerváltozó – x-szel jelölve a fenti differenciálegyenletekben – deriváltja fokozatosan a nullához tart). Ehhez egy összetettebb .sub fájlt kell alkalmazni, ami ezt figyelembe veszi.
