@@ -1,17 +1,12 @@
 .subckt memristorR1 plus minus params: Ron=100 Roff=16k x0=0.2 p=1 xmin=0.05 xmax=0.9999 b=1u
 .param uv=10f D=10n k={uv*Ron/D**2}
 
-* Continuous step function (evaluates to 1 if I < 0, 0 if I >= 0)
-* We use tanh() instead of exp() to prevent numerical overflow in the SPICE solver
 .func stp123(i) {0.5 + 0.5 * tanh(i / b)}
 
-* Biolek window function: prevents wind-up and replicates your boundary clamp
 .func window(x, i) {1 - pow(abs(x - stp123(-i)), 2*p)}
 
-* Native dynamic resistor bound by your strict MATLAB limits
 Rmem plus minus R={Ron * limit(V(x), xmin, xmax) + Roff * (1 - limit(V(x), xmin, xmax))}
 
-* Physical integrator (dx/dt = k * I * window)
 Gx 0 x value={k * I(Rmem) * window(V(x), I(Rmem))}
 Cx x 0 1 IC={x0}
 Raux x 0 100Meg

@@ -3138,62 +3138,174 @@
       \verb https://arxiv.org/abs/1307.2717
       \endverb
     \endentry
-    \entry{reramva}{article}{}{}
-      \name{author}{6}{}{%
-        {{hash=ad603ef82f918ceb714ddf0fa6d5f47b}{%
-           family={Messaris},
+    \entry{bme_tdk_memrisztor_2025}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=ced5ab17458a0f25965508305e924263}{%
+           family={Mihály},
            familyi={M\bibinitperiod},
-           given={Ioannis},
-           giveni={I\bibinitperiod}}}%
-        {{hash=98c81c3613658fe1c89ae330105553d5}{%
-           family={Serb},
-           familyi={S\bibinitperiod},
-           given={Alexander},
-           giveni={A\bibinitperiod}}}%
-        {{hash=1e686049d6d5e16e0270b3290fd019f8}{%
-           family={Stathopoulos},
-           familyi={S\bibinitperiod},
-           given={Spyros},
+           given={Sebők},
            giveni={S\bibinitperiod}}}%
-        {{hash=1a2425ddcb2957891157d3fe73bb6b2d}{%
-           family={Khiat},
-           familyi={K\bibinitperiod},
-           given={Ali},
-           giveni={A\bibinitperiod}}}%
-        {{hash=6d78e903d61b0d1fba847e387191ab42}{%
-           family={Nikolaidis},
-           familyi={N\bibinitperiod},
-           given={Spyridon},
-           giveni={S\bibinitperiod}}}%
-        {{hash=4614b77cd792f966824ae5c438f2d424}{%
-           family={Prodromakis},
-           familyi={P\bibinitperiod},
-           given={Themistoklis},
-           giveni={T\bibinitperiod}}}%
       }
-      \strng{namehash}{db1bb4618add38dbbf518fcbd509a9a6}
-      \strng{fullhash}{1b826f5e117cf56f903f49a691a22ca6}
-      \strng{fullhashraw}{1b826f5e117cf56f903f49a691a22ca6}
-      \strng{bibnamehash}{db1bb4618add38dbbf518fcbd509a9a6}
-      \strng{authorbibnamehash}{db1bb4618add38dbbf518fcbd509a9a6}
-      \strng{authornamehash}{db1bb4618add38dbbf518fcbd509a9a6}
-      \strng{authorfullhash}{1b826f5e117cf56f903f49a691a22ca6}
-      \strng{authorfullhashraw}{1b826f5e117cf56f903f49a691a22ca6}
+      \list{location}{1}{%
+        {Budapest, Hungary}%
+      }
+      \list{organization}{1}{%
+        {Budapesti Műszaki és Gazdaságtudományi Egyetem (BME)}%
+      }
+      \strng{namehash}{ced5ab17458a0f25965508305e924263}
+      \strng{fullhash}{ced5ab17458a0f25965508305e924263}
+      \strng{fullhashraw}{ced5ab17458a0f25965508305e924263}
+      \strng{bibnamehash}{ced5ab17458a0f25965508305e924263}
+      \strng{authorbibnamehash}{ced5ab17458a0f25965508305e924263}
+      \strng{authornamehash}{ced5ab17458a0f25965508305e924263}
+      \strng{authorfullhash}{ced5ab17458a0f25965508305e924263}
+      \strng{authorfullhashraw}{ced5ab17458a0f25965508305e924263}
+      \field{extraname}{1}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}
-      \field{number}{12}
-      \field{title}{A Data-Driven Verilog-A ReRAM Model}
-      \field{volume}{37}
-      \field{year}{2018}
-      \field{pages}{3151\bibrangedash 3162}
-      \range{pages}{12}
-      \verb{doi}
-      \verb 10.1109/TCAD.2018.2791468
+      \field{booktitle}{BME VIK Tudományos Diákköri Konferencia (TDK) — Elektronikus Eszközök Szekció}
+      \field{title}{Nagyfrekvenciás memrisztor alapú oszcillátor}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tdk.bme.hu/conference/VIK/2025/sessions/eleszk/paper/Nagyfrekvencias-memrisztor-alapu-oszcillator
       \endverb
-      \keyw{Mathematical model;Switches;Computational modeling;Integrated circuit modeling;Data models;Voltage control;Memristors;Characterization;modeling;resistive random access memory (ReRAM);simulation;Verilog-A (VA)}
+      \verb{url}
+      \verb https://tdk.bme.hu/conference/VIK/2025/sessions/eleszk/paper/Nagyfrekvencias-memrisztor-alapu-oszcillator
+      \endverb
+    \endentry
+    \entry{bme_tdk_npnehez_2026}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=ced5ab17458a0f25965508305e924263}{%
+           family={Mihály},
+           familyi={M\bibinitperiod},
+           given={Sebők},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Budapest, Hungary}%
+      }
+      \list{organization}{1}{%
+        {Budapesti Műszaki és Gazdaságtudományi Egyetem (BME)}%
+      }
+      \strng{namehash}{ced5ab17458a0f25965508305e924263}
+      \strng{fullhash}{ced5ab17458a0f25965508305e924263}
+      \strng{fullhashraw}{ced5ab17458a0f25965508305e924263}
+      \strng{bibnamehash}{ced5ab17458a0f25965508305e924263}
+      \strng{authorbibnamehash}{ced5ab17458a0f25965508305e924263}
+      \strng{authornamehash}{ced5ab17458a0f25965508305e924263}
+      \strng{authorfullhash}{ced5ab17458a0f25965508305e924263}
+      \strng{authorfullhashraw}{ced5ab17458a0f25965508305e924263}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{BME VIK Tudományos Diákköri Konferencia (TDK) — Elektronikus Eszközök Szekció}
+      \field{title}{NP-nehéz optimalizációs problémák megoldása}
+      \field{urlday}{29}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tdk.bme.hu/conference/VIK/2026/sessions/eleszk/paper/NPnehez-optimalizacios-problemak-megoldasa
+      \endverb
+      \verb{url}
+      \verb https://tdk.bme.hu/conference/VIK/2026/sessions/eleszk/paper/NPnehez-optimalizacios-problemak-megoldasa
+      \endverb
+    \endentry
+    \entry{delacour2021}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=25926d17b48996df76398245fa00170d}{%
+           family={Delacour},
+           familyi={D\bibinitperiod},
+           given={Corentin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=18999abf7cf9f66c55f2fa777e8266be}{%
+           family={Todri-Sanial},
+           familyi={T\bibinithyphendelim S\bibinitperiod},
+           given={Aida},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \strng{fullhash}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \strng{fullhashraw}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \strng{bibnamehash}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \strng{authorbibnamehash}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \strng{authornamehash}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \strng{authorfullhash}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \strng{authorfullhashraw}{ebb310cf58d51ff6fd87a9c8f1cc68a9}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1662-453X}
+      \field{journaltitle}{Frontiers in Neuroscience}
+      \field{title}{Mapping Hebbian Learning Rules to Coupling Resistances for Oscillatory Neural Networks}
+      \field{volume}{Volume 15 - 2021}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.3389/fnins.2021.694549
+      \endverb
+      \verb{urlraw}
+      \verb https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.694549
+      \endverb
+      \verb{url}
+      \verb https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.694549
+      \endverb
+    \endentry
+    \entry{delacour2024}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=25926d17b48996df76398245fa00170d}{%
+           family={Delacour},
+           familyi={D\bibinitperiod},
+           given={Corentin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=721baddb5b1dcd99bfbe34741aeca54c}{%
+           family={Carapezzi},
+           familyi={C\bibinitperiod},
+           given={Stefania},
+           giveni={S\bibinitperiod}}}%
+        {{hash=19392999f55bc23fc767e0491fb0836c}{%
+           family={Abernot},
+           familyi={A\bibinitperiod},
+           given={Madeleine},
+           giveni={M\bibinitperiod}}}%
+        {{hash=18999abf7cf9f66c55f2fa777e8266be}{%
+           family={Todri-Sanial},
+           familyi={T\bibinithyphendelim S\bibinitperiod},
+           given={Aida},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{44cb2a42b1e3a5cbd282ebbc5d50e087}
+      \strng{fullhash}{f08cb8ad9959d29d97b050bf2c5584ec}
+      \strng{fullhashraw}{f08cb8ad9959d29d97b050bf2c5584ec}
+      \strng{bibnamehash}{44cb2a42b1e3a5cbd282ebbc5d50e087}
+      \strng{authorbibnamehash}{44cb2a42b1e3a5cbd282ebbc5d50e087}
+      \strng{authornamehash}{44cb2a42b1e3a5cbd282ebbc5d50e087}
+      \strng{authorfullhash}{f08cb8ad9959d29d97b050bf2c5584ec}
+      \strng{authorfullhashraw}{f08cb8ad9959d29d97b050bf2c5584ec}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Neural Networks and Learning Systems}
+      \field{number}{7}
+      \field{title}{Energy-Performance Assessment of Oscillatory Neural Networks Based on VO2 Devices for Future Edge AI Computing}
+      \field{volume}{35}
+      \field{year}{2024}
+      \field{pages}{10045\bibrangedash 10058}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1109/TNNLS.2023.3238473
+      \endverb
+      \keyw{Oscillators;Computer architecture;Performance evaluation;Couplings;Resistance;Biological neural networks;Image edge detection;Edge AI;Hopfield neural network (HNN);image edge detection;oscillatory neural network (ONN);vanadium dioxide (VO₂)}
     \endentry
     \entry{3dxpoint}{misc}{}{}
       \name{author}{1}{}{%
@@ -4903,8 +5015,8 @@
       \strng{authornamehash}{8c8ee726fe8245db3472804703e3e4a6}
       \strng{authorfullhash}{99583782f6ea964d0a1119d0e2e1c5fa}
       \strng{authorfullhashraw}{99583782f6ea964d0a1119d0e2e1c5fa}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{1748-3395}

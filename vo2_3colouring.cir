@@ -1,16 +1,12 @@
-* 4-Node 3-Coloring VO2 ONN (Pure DC Supply, Capacitive Repulsive Coupling)
 .include VO2.sub
 
-.param Cc=50p           ; Repulsive edge coupling capacitance (~0.1 * Cp)
+.param Cc=50p
 
-* Pure DC 2.5V Supplies (tiny 10n-30n start offsets only break exact SPICE symmetry)
 Vdd1 vdd1 0 PULSE(0 2.5 0n  1n 1n 10m 20m)
 Vdd2 vdd2 0 PULSE(0 2.5 10n 1n 1n 10m 20m)
 Vdd3 vdd3 0 PULSE(0 2.5 20n 1n 1n 10m 20m)
 Vdd4 vdd4 0 PULSE(0 2.5 30n 1n 1n 10m 20m)
 
-* 4 VO2 Oscillators (Cp padded so total node capacitance = 650p on every vertex)
-* Degree-2 vertices (Nodes 1 & 4): Cp + 2*Cc = 550p + 100p = 650p
 X1 vdd1 vout1 VO2
 R1 vout1 0 20k
 C1 vout1 0 550p
@@ -19,7 +15,6 @@ X4 vdd4 vout4 VO2
 R4 vout4 0 20k
 C4 vout4 0 550p
 
-* Degree-3 vertices (Nodes 2 & 3): Cp + 3*Cc = 500p + 150p = 650p
 X2 vdd2 vout2 VO2
 R2 vout2 0 20k
 C2 vout2 0 500p
@@ -28,7 +23,6 @@ X3 vdd3 vout3 VO2
 R3 vout3 0 20k
 C3 vout3 0 500p
 
-* 5 Graph Edges (Repulsive Coupling Capacitors)
 Cc12 vout1 vout2 {Cc}
 Cc23 vout2 vout3 {Cc}
 Cc13 vout1 vout3 {Cc}
