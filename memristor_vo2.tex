@@ -1,0 +1,36 @@
+\section{VO$_2$ memrisztorok}
+A VO$_2$ memrisztorok ún. volatilis ("volatile”, egyes szaknyelvekben "illékony”) memrisztorok, a külső gerjesztés nélkül nem őrzik meg a kialakult ellenállásukat \cite{bme_tdk_memrisztor_2025}. Az ilyen memrisztorok tehát nem alkalmazhatóak non-volatilis memóriaeszközként, a dolgozatunkban bemutatott számos másik példával ellentétben. Egy további tulajdonságuk miatt viszont széleskörűen felhasználhatóak. Körülbelül 68°C környezeti hőmérséklet hatására reverzibilis szigetelő-fém (IMT – insulator metal transition) átalakuláson mennek keresztül, ekkor ellenállásuk nagyságrendekkel lecsökken. A folyamat hossza a nano-femtoszekundumos időtartományban esik.
+Ezt hőmérsékleti korlátot a belső áram Joule-hőhatása is elérheti. Feszültség-áram karakterisztikájukban ez éles kapcsolási viselkedésként jelenik meg egy adott küszöbfeszültség elérésekor. Fontos azonban, hogy az elektromos tér megszűnése, a hőmérséklet csökkenése esetén visszaállnak eredeti szigetelő állapotukba.
+
+\subsection{Oszcillátor áramkörök megvalósítása}
+Egy ellenállással sorosan, egy kondenzátorral pedig párhuzamosan kapcsolva egy VO$_2$ memrisztort, egyenfeszültség hatásásra a kapcsolás kimenetén oszcilláló feszültség lép fel. A kondenzátor feszültsége a töltődés hatására folyamatosan nő, majd amint értéke eléri a memrisztor küszöbfeszültségét, megtörténik a fent leírt szigetelő-fém strukturális váltás, és a memrisztoron keresztül kisül a kondenzátor; így jön létre a periodikus állapot.
+Ilyen oszcillátorokat csatoló kondenzátorokon keresztül kapcsolva ún. Oszcillációs Neurális Háló (ONH vagy ONN – Oscillatory Neural Network) struktúrát kapunk.
+Gráfelméleti problémák megoldására kiválóan alkalmasak ezek az áramkörök: az oszcillátorokat egy gráf csúcsainak, a csatoló kondenzátorokat pedig az éleinek tekintve két tipikus kérdést is vizsgálhatunk.
+A gráfszínezési probléma lényege, hogy a gráf csúcsait minimális színnel színezve keresünk olyan színezést, melynél szomszédos csúcsok nem lehetnek azonos színűek. Ekkor az oszcillátorok fázisviszonyait vizsgálva a közel azonos értékek jelentik az azonos színezést \cite{bme_tdk_npnehez_2026}.
+
+\subsubsection{Oszcillációs Neurális Háló LTSpice modellezése}
+A VO$_2$ memrisztorok működésének szimulálására is készítettünk LTSPice modelleket. Több kapcsolás is készült, melyek alapja egy külön subcircuit fájl (.sub kiterjesztéssel) mely a fent leírt viselkedést írja le \ref{appendix:ltspice_vo2}, a paraméterezések alapját pedig Delacour C és Todri-Sanial publikációja adta \cite{delacour2021}.
+A gráfszínezés megoldását SPICE programmal a következőképpen demonstrálhatjuk, \cite{delacour2021} forrás alapján. 4 oszcillátort kondenzátorokon keresztül kapcsolva azok teljes gráfot alkotnak, az eredmény pedig az elvártnak megfelelően adódik: két memrisztor azonos, a másik kettő pedig további 1-1 fázist vesznek fel.
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.3]{vo2_onn_colouring4}
+	\caption{Az LTSpice ábrázolás. V(out1) és V(out4) azonos fázisban, V(out2) és V(out3) különbözőben, ahogy a színezéshez 3 szín szükséges.}
+\end{figure}
+
+A maximális vágás (Max-cut) vizsgálatakor pedig kétféle színnel jelöljük a csúcsokat az eltérő színű csúcsokat összekötő élek számának maximalizálása mellett. Megoldáskor az oszcillátorok sajátfrekvenciájának kétszeresével rendelkező periodikus feszültséggerjesztést adunk a rendszernek \ref{appendix:ltspice_4onn}. Ekkor az eszközök azonos- vagy ellenfázist vesznek fel, így kapjuk meg a két diszjunkt csoportot a két színhalmaznak megfelelően. Az angol szakirodalomban Second-Harmonic Injection Locking (SHIL) a jelenség neve.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.3]{vo2_onn_2}
+	\caption{Általunk készített LTSpice ONH modell két oszcillátorból}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.3]{vo2_onn_2_maxcut}
+	\caption{Az alapból 80° fáziskülönbséggel indított két oszcillátor beáll 180° különbségre.}
+\end{figure}
+
+\subsection{Korlátok}
+Az ONH jelentősége, hogy a hagyományos architektúrájú processzorokkal szemben, melyek sokkal lassabban, összetettebb algoritmusokkal oldják meg a bemutatottakhoz hasonló problémákat, az ONH fizikai viselkedése a nanoszekundumos-mikroszekundumos időskálán kiadja a megoldást; a probléma összetettsége pedig nem növeli exponenciálisan a számítási igényt. Az eszköz területigénye a ring oszcillátorokhoz képest sokkal kisebb (egy ring oszcillátorhoz legalább 3 inverter, 6 tranzisztor szükséges), így skálázhatóbb a struktúrájuk.
+Az ONH felhasználását azonban korlátozza, hogy a volatilis memrisztorok hőérzékenysége komoly gyártástechnológiai kihívást jelent és a hagyományos integrált áramkörökkel való kompatibilitás is nehézkes. Az eddigi kutatások még nem álltak elő jelentős kiterjedésű hálózattal – nagy számú VO$_2$ memrisztor, és a kapcsolási kényszereikhez elengedhetetlen ellenállás és kondenzátor többek között a működésből származó termikus zaj miatt is korlátozzák egymást \cite{delacour2024}.

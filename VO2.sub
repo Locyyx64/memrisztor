@@ -1,0 +1,12 @@
+* VO2 Compact Model (Maffezzoni et al., IEEE TCAS-I, 2015)
+* Parameterized per Delacour et al., IEEE TNNLS, Vol. 35, No. 7, July 2024 (Table I)
+.subckt VO2 plus minus params: Rins=100.2k Rmet=0.99k VL=1.0 VH=1.99 alpha=200 tau0=10n
+* Internal state variable s: 0 = insulating (HRS), 1 = metallic (LRS)
+C_state s 0 {tau0} ic=0
+B_state 0 s I = 1/(1 + exp(limit(-alpha*(abs(V(plus,minus)) - (VH*(1 - limit(V(s),0,1)) + VL*limit(V(s),0,1))), -50, 50))) - V(s) tripdv=1m tripdt=1n
+
+* Voltage-controlled conductance between terminals p and n
+*old line: B_vo2 plus minus I = V(plus,minus) * ((1 - limit(V(s),0,1))/Rins + limit(V(s),0,1)/Rmet)
+B_vo2 plus minus I = V(plus,minus) / (Rins*(1 - limit(V(s),0,1)) + Rmet*limit(V(s),0,1))
+.ends VO2
+

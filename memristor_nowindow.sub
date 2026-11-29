@@ -1,0 +1,12 @@
+.subckt memristorR1 plus minus params: Ron=100 Roff=16k Rini=12.82k
+.param uv=10f D=10n k={uv*Ron/D**2} a={(Rini-Ron)/(Roff-Rini)}
+
+* Native dynamic resistor
+Rmem plus minus R={Roff + (Ron-Roff)/(1+a*exp(limit(-4*k*V(q), -80, 80)))}
+
+* Physical integrator
+Gx 0 q value={I(Rmem)}
+Cint q 0 1
+Raux q 0 100Meg
+
+.ends memristorR1
