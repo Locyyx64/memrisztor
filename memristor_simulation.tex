@@ -1,11 +1,11 @@
 %Szimulációs fejezet
 
-\section{RRAM modellezése}
+\section{Az ideális memrisztor modellezése}
 \subsection{Példa egy SPICE modellre}
 A memrisztor SPICE-alapú modellezése a nemlineáris ionsodródási modell alapján a következőképpen történhet:
 \begin{align}
 	R(x) &= R_{\text{on}}x + R_{\text{off}}(1-x) \\
-	\frac{dx}{dt} &= kW(x)I
+	\frac{dx}{dt} &= kW(x)I \label{dxdteq}
 \end{align}
 Ahol a W függvény egy kiválasztott ablakfüggvénynek felel meg (pl. Joglekar-ablakfüggvény). Így pl. $p=1$ mellett fennáll az alábbi összefüggés: 
 \begin{equation}
@@ -23,7 +23,8 @@ Tehát a memrisztancia kifejezése a töltés alapján:
 
 \subsection{Általunk megvalósított modell}
 
-A memrisztor szimulációjához használt .sub (subcircuit) fájl \ref{appendix:ltspice_window} definiálja a saját komponensként implementált memrisztort. A saját modell "plus" és "minus" kapcsai között vannak definiálva a modellparaméterek, majd az ezekkel leírt egyenletek \eqref{nemlinr} és \eqref{vara}.
+A memrisztor szimulációjához használt .sub (subcircuit) fájl \ref{appendix:ltspice_window} definiálja a saját komponensként implementált memrisztort. A saját modell "plus" és "minus" kapcsai között vannak definiálva a modellparaméterek, majd az ezekkel leírt egyenletek \eqref{nemlinr} és \eqref{vara}. A memrisztor kezdeti memrisztanciája \cite{biolek2013} alapján, $x =0.2$ estén $12.82 \kOhm$. 
+A kapcsokra pedig egy feszültségforrás lett kötve.
 A modellparaméterek:
 \begin{itemize}
 	\setlength\itemsep{0.35em}
@@ -32,22 +33,27 @@ A modellparaméterek:
 	\item $R_\text{ini}$ egy kezdőérték a szimuláció elindításához, a memrisztancia t=0 pillanatbeli értéke
 	\item $\mu_v$ a töltéshordozók $\mu$ mozgékonysága (10f értéke a "femto" azaz 10-15 SI prefixum tízszerese)
 	\item $D$ az eszköz teljes hossza
-	\item $k$ és a pedig konstansok az előző paraméterek átláthatóbb használata érdekében bevezetve
+	\item $k$ és $a$ pedig konstansok az előző paraméterek átláthatóbb használata érdekében bevezetve
 \end{itemize}
-\begin{figure}[h]
-	\centering
-	\includegraphics[scale=0.3]{memristor_sine_schematic}
-	\caption{Általunk megvalósított ideális memrisztor modell és kapcsolás (schematic)\ref{appendix:kod}}
-	\label{fig:schem}
-\end{figure}
-\textit{MATLAB és LTSpice modellek egyeztetése}: MATLAB programkóddal is implementálhatjuk ugyanazon modellt. A függelékben csatolt kódban ugyanazon paraméterek lettek beállítva. 
-A memrisztor kezdeti memrisztanciája \cite{biolek2013} alapján, $x =0.2$ estén $12.82 \kOhm$. 
-A kapcsokra pedig egy feszültségforrás lett kötve. \\
-Physical integrator struktúra: 
-\begin{itemize}
- 	\item $1\F$ kondenzátor feszültsége a kondenzátor áramának integrálja osztva $1\F$ kapacitással; azaz numerikusan voltban annyi, mint amennyi Coulomb töltés van a kondenzátoron.
-	\item $100 \MOhm$ söntellenállás: a Spice szimulátorokban minden csomópontnak szükséges egy egyenáramú úton (ún. DC path) keresztül a földpotenciálra kötődnie, a numerikus számítások elvégzése miatt (a munkaponti számításokban van jelentősége).
-\end{itemize}
+
+
+\textit{MATLAB és LTSpice modellek egyeztetése}: MATLAB programkóddal is implementálhatjuk ugyanazon modellt. A kivitelezés azonban egy kissé eltér a két különböző szimulációban: a MATLAB program nem áramkört modellez, hanem differenciálegyenletek alapján számol, iteratív algoritmizálással. A SPICE modellben viszont problémát jelent a töltésmennyiség számlálása, erre egy megoldás egy ún. integrátort alkalmazni, melyet az alábbiakban ismertetünk.
+
+A pontos számítási mechanizmus a következőképpen működik. A memrisztorba befolyó áram értékét egy áramforrás "lemásolja" és átskálázza \textit{k} konstanssal (mely a fizikai paraméterektől függ) \eqref{dxdteq} alapján; így a rendszerváltozó \textit{x} időbeli deriváltjával egyezik meg numerikusan. Egy párhuzamosan kapcsolt integráló kondenzátor és egy nagy impedanciájú sönt ellenállással együtt így valósítja meg az említett ún. \textit{physical integrator} struktúrát.
+Az $1\F$ kondenzátor feszültsége ugyanis a kondenzátor áramának integrálja osztva $1\F$ kapacitással; azaz numerikusan voltban annyi, mint amennyi Coulomb töltés van a kondenzátoron. Az így kiszámolt feszültség tehát a rendszerváltozó deriváltjának integrálját, azaz magát a rendszerváltozót adja. Ez az érték pedig vissza van csatolva a memrisztanciát adó egyenletbe.
+ A $100 \MOhm$ impedanciájú sönt ellenállásnak annyiban van szerepe, hogy a szimuláció lefutásának érdekében az integráló kondenzátor csomópontjában egyenáramú út (ún. DC path) legyen a földpotenciál felé biztosítva. Ez a SPICE szimulátor elvárása, a numerikus számítások elvégzése érdekében minden csomópontnak szükséges ilyen út (a munkaponti számításokban van jelentősége).
+ 
+ Az \textit{integrator wind-up} jelensége: Az LTSpice modellben, ha nem alkalmazunk ablakfüggvényt (lsd. Joglekar) \ref{appendix:ltspice_nowindow}, amint az ionok átérnek a teljes eszközön (D távolság), a fizikai integrátor tovább számolja a töltésmennyiséget a mérő kondenzátoron. Amint megfordul a gerjesztés polaritása, ez a felgyülemlett töltés elkezd kisülni. Túl alacsony frekvencia esetén ez a felgyülemlett irreális nagyságú lesz. Ez az egyszerű Spice modellben olyan, mintha az ionok meghaladnák a memrisztor kiterjedését, így amikor a gerjesztő feszültség polaritása megfordul, nem az eszköz végétől kellene visszaszorulni az ionoknak (ezáltal a nagy ellenállású régió területe rögtön növekedni kezdene), hanem egy nagyobb távolságról, így valótlan értékeket kapunk a váltás után.
+ Ha a telítődés jelenségét jól akarjuk modellezni, például ablakfüggvényt érdemes használni \ref{appendix:ltspice_window}. Ennek lényege, hogy a telítődés tartományához közelítve egyre kisebb változást ér el a gerjesztés, és az alacsony régió kiterjedése nem haladja meg az eszköz hosszát (a rendszerváltozó – x-szel jelölve a fenti differenciálegyenletekben – deriváltja fokozatosan a nullához tart). Ehhez egy összetettebb .sub fájlt kell alkalmazni, ami ezt figyelembe veszi. A következőkben bemutatott ábrák ezzel a modellel készültek.
+ 
+ \begin{figure}[h]
+ 	\centering
+ 	\includegraphics[scale=0.3]{memristor_sine_schematic}
+ 	\caption{Általunk megvalósított ideális memrisztor modell és kapcsolás (schematic)}
+ 	\label{fig:schem}
+ \end{figure}
+ 
+ \subsection{A memrisztor viselkedésének befolyásolása}
 A memrisztor áramát különböző gerjesztésekre a következő megfigyeléseket tehetjük:
 \begin{Anumerate}
 	\elem Egyenfeszültségű gerjesztés esetén a memrisztor természetesen Ohmos ellenállásként viselkedik.
@@ -55,7 +61,8 @@ A memrisztor áramát különböző gerjesztésekre a következő megfigyelések
 	\elem Háromszögjel esetén a szinuszos gerjesztéshez képest a hiszterézis sokkal élesebben vált, ugyanis ekkor a gerjesztő feszültség deriváltja szakaszonként állandó.
 \end{Anumerate}
 
-\textit{A memrisztor viselkedésének befolyásolása}
+A továbbiakban a szinuszos gerjesztéssel foglalkozunk.
+
 
 Szép hiszterézis görbét kapunk $0.7 \V$ amplitúdójú, $0.5 \Hz$ frekvenciájú szinuszhullám esetén, a megadott eszközparaméterekkel.
 \begin{figure}[H]
@@ -91,7 +98,4 @@ Látható tehát, hogy mind a gerjesztés befolyásolásával (az amplitudó és
 
 \textit{A modellezés korlátai és az ablakfüggvény értelmezése}
 
-Mivel ideális eszközt modellezünk matematikai függvények, eljárások alkalmazásával, bizonyos peremfeltételek esetén korlátokba ütközünk, nem reális vagy eltorzult értékeket kapva. Ami fontos, hogy ismerjük a módszerek korlátait, és hogy a számunkra fontos értéktartományokban (példaul a gerjesztés vagy az eszköz paraméterei) a helyes viselkedést adja vissza a modell.\par\smallskip
-
-Az integrator wind-up jelensége: Az LTSpice modellben, ha nem alkalmazunk ablakfüggvényt (lsd. Joglekar) \ref{appendix:ltspice_nowindow}, amint az ionok átérnek a teljes eszközön (D távolság), a fizikai integrátor tovább számolja a töltésmennyiséget a mérő kondenzátoron. Amint megfordul a gerjesztés polaritása, ez a felgyülemlett töltés elkezd kisülni. Túl alacsony frekvencia esetén ez a felgyülemlett irreális nagyságú lesz. Ez az egyszerű Spice modellben olyan, mintha az ionok meghaladnák a memrisztor kiterjedését, így amikor a gerjesztő feszültség polaritása megfordul, nem az eszköz végétől kellene visszaszorulni az ionoknak (ezáltal a nagy ellenállású régió területe rögtön növekedni kezdene), hanem egy nagyobb távolságról, így valótlan értékeket kapunk a váltás után.
-Ha a telítődés jelenségét jól akarjuk modellezni, például ablakfüggvényt érdemes használni \ref{appendix:ltspice_window}. Ennek lényege, hogy a telítődés tartományához közelítve egyre kisebb változást ér el a gerjesztés, és az alacsony régió kiterjedése nem haladja meg az eszköz hosszát (a rendszerváltozó – x-szel jelölve a fenti differenciálegyenletekben – deriváltja fokozatosan a nullához tart). Ehhez egy összetettebb .sub fájlt kell alkalmazni, ami ezt figyelembe veszi.
+Mivel ideális eszközt modellezünk matematikai függvények, eljárások alkalmazásával, bizonyos peremfeltételek, például egy adott frekvenciatartomány kívül esetén korlátokba ütközünk, nem reális vagy eltorzult értékeket kapva. Ami fontos, hogy ismerjük a módszerek korlátait, és hogy a számunkra fontos értéktartományokban (például a gerjesztés vagy az eszköz paraméterei) a helyes viselkedést adja vissza a modell.\par\smallskip
