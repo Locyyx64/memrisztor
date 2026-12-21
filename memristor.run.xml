@@ -79,7 +79,6 @@
       <file>memristor.bcf</file>
     </requires>
     <requires type="editable">
-      <file>konyvek.bib</file>
       <file>cikkek.bib</file>
     </requires>
   </external>
